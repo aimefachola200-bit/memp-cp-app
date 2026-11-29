@@ -3,7 +3,7 @@
 export const APP = {
   name: "Application DOSP — Organisation scolaire et prévision",
   full: 'Application CP — Gestion pédagogique',
-  version: '2.9.5',
+  version: '2.9.6',
   republique: 'RÉPUBLIQUE DU BÉNIN',
   ministere: 'MINISTÈRE DES ENSEIGNEMENTS MATERNEL ET PRIMAIRE',
   concepteur: 'Maître Aimé FACHOLA',
@@ -14,9 +14,9 @@ export const APP = {
    (tools/creer-jumelle.mjs) : nom, base de données locale distincte, données de départ (écoles, personnel, zones). */
 export const VARIANT = {
   "id": "dosp",
-  "titre": "Division de l'Organisation Scolaire et de la Prévision (DOSP) — CS Pobè",
-  "base": "memp-dosp",
-  "seed": "data/seed-pobe.json",
+  "titre": "Division de l'Organisation Scolaire et de la Prévision (DOSP) — Bénin",
+  "base": "memp-dosp-national",
+  "seed": null,
   "comptes": [
     [
       "admin",

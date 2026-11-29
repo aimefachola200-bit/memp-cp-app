@@ -1,0 +1,92 @@
+{
+  "id": "dosp-pobe",
+  "titre": "Division de l'Organisation Scolaire et de la Prévision (DOSP) — CS Pobè",
+  "base": "memp-dosp",
+  "seed": "data/seed-pobe.json",
+  "profil": "dosp",
+  "sansOutils": true,
+  "comptes": [
+    [
+      "admin",
+      "admin123"
+    ],
+    [
+      "dosp",
+      "dosp123"
+    ],
+    [
+      "ccs",
+      "ccs123"
+    ],
+    [
+      "cp",
+      "cp123"
+    ]
+  ],
+  "nom": "Application DOSP — CS Pobè",
+  "nomCourt": "DOSP Pobè",
+  "seedSource": "pobe",
+  "seedSansPersonnel": true,
+  "seedComptes": [
+    {
+      "username": "admin",
+      "mdp": "admin123",
+      "profil": {
+        "role": "ADMIN",
+        "nom": "ADMINISTRATEUR",
+        "prenoms": "DOSP CS Pobè"
+      }
+    },
+    {
+      "username": "dosp",
+      "mdp": "dosp123",
+      "profil": {
+        "role": "DOSP",
+        "nom": "CHEF DE LA DOSP",
+        "prenoms": "",
+        "departement": "PLATEAU",
+        "codeCs": "CSPOBE",
+        "nomCs": "POBE"
+      }
+    },
+    {
+      "username": "ccs",
+      "mdp": "ccs123",
+      "profil": {
+        "role": "CCS",
+        "nom": "CHEF DE CIRCONSCRIPTION",
+        "prenoms": "",
+        "departement": "PLATEAU",
+        "codeCs": "CSPOBE",
+        "nomCs": "POBE"
+      }
+    },
+    {
+      "username": "cp",
+      "mdp": "cp123",
+      "profil": {
+        "role": "CP",
+        "nom": "CONSEILLER PÉDAGOGIQUE",
+        "prenoms": "Zone pédagogique 1",
+        "codeCp": "CP-POBE-01",
+        "departement": "PLATEAU",
+        "codeCs": "CSPOBE",
+        "nomCs": "POBE",
+        "numZone": "1",
+        "codeZone": "CSPOBE-ZP01"
+      }
+    }
+  ],
+  "documentsAjoutes": [
+    {
+      "id": "ns-zones-2026",
+      "titre": "Note de service n°605 — Réorganisation des zones pédagogiques (CS Pobè, 22 octobre 2026)",
+      "cycle": "Maternelle et primaire",
+      "pages": 5,
+      "format": "PDF",
+      "fichier": "docs/Note_de_service_605_reorganisation_zones_pedagogiques_CS_Pobe.pdf",
+      "description": "Répartition des écoles primaires et maternelles, publiques et privées, dans les trois zones pédagogiques de la circonscription scolaire de Pobè. Les zones des écoles de l'application suivent cette note.",
+      "groupe": "Notes de service"
+    }
+  ]
+}
