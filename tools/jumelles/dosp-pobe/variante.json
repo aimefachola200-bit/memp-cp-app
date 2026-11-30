@@ -26,7 +26,6 @@
   "nom": "Application DOSP — CS Pobè",
   "nomCourt": "DOSP Pobè",
   "seedSource": "pobe",
-  "seedSansPersonnel": true,
   "seedComptes": [
     {
       "username": "admin",
