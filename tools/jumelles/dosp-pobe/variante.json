@@ -4,6 +4,7 @@
   "base": "memp-dosp",
   "seed": "data/seed-pobe.json",
   "profil": "dosp",
+  "couleur": "#b45309",
   "sansOutils": true,
   "comptes": [
     [
