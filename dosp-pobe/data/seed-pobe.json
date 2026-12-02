@@ -10062,7 +10062,7 @@
   }
  ],
  "officiel": {
-  "version": 10,
+  "version": 11,
   "zonesAvant": {
    "v2": {
     "pobe-e096": {
@@ -19055,6 +19055,7 @@
     "pobe-d012"
    ],
    "marque": "liste-directeurs-2026-2027"
-  }
+  },
+  "synchro": "ecoles-manquantes-1"
  }
 }
