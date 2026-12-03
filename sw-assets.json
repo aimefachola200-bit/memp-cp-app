@@ -1,5 +1,5 @@
 {
- "version": "01f0b93d9057",
+ "version": "39be3114bdb9",
  "files": [
   "./",
   "LISEZ-MOI.pdf",
@@ -167,6 +167,7 @@
   "dosp-pobe/js/bilan-schema.js",
   "dosp-pobe/js/camera.js",
   "dosp-pobe/js/carriere.js",
+  "dosp-pobe/js/charges-data.js",
   "dosp-pobe/js/choix.js",
   "dosp-pobe/js/classes.js",
   "dosp-pobe/js/config.js",
@@ -218,6 +219,7 @@
   "dosp-pobe/js/views-admin.js",
   "dosp-pobe/js/views-bilan.js",
   "dosp-pobe/js/views-cep.js",
+  "dosp-pobe/js/views-charges.js",
   "dosp-pobe/js/views-core.js",
   "dosp-pobe/js/views-dosp.js",
   "dosp-pobe/js/views-ecoles.js",
@@ -247,6 +249,7 @@
   "dosp-pobe/lib/jszip.min.js",
   "dosp-pobe/lib/pdf-lib.min.js",
   "dosp-pobe/manifest.webmanifest",
+  "dosp-pobe/node",
   "dosp-pobe/sw-assets.json",
   "dosp-pobe/sw.js",
   "icons/apple-touch-icon.png",
@@ -261,6 +264,7 @@
   "js/bilan-schema.js",
   "js/camera.js",
   "js/carriere.js",
+  "js/charges-data.js",
   "js/choix.js",
   "js/classes.js",
   "js/config.js",
@@ -312,6 +316,7 @@
   "js/views-admin.js",
   "js/views-bilan.js",
   "js/views-cep.js",
+  "js/views-charges.js",
   "js/views-core.js",
   "js/views-dosp.js",
   "js/views-ecoles.js",
@@ -341,6 +346,7 @@
   "lib/jszip.min.js",
   "lib/pdf-lib.min.js",
   "manifest.webmanifest",
+  "node",
   "sw.js"
  ]
 }
