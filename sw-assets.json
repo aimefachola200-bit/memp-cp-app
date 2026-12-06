@@ -1,5 +1,5 @@
 {
- "version": "50c24d8ae6a8",
+ "version": "876678355cd8",
  "files": [
   "./",
   "LISEZ-MOI.pdf",
@@ -186,6 +186,7 @@
   "dosp-pobe/js/examen-blanc.js",
   "dosp-pobe/js/export.js",
   "dosp-pobe/js/fiche-ui.js",
+  "dosp-pobe/js/figures.js",
   "dosp-pobe/js/graphiques.js",
   "dosp-pobe/js/guide-contenu.js",
   "dosp-pobe/js/guide.js",
@@ -291,6 +292,7 @@
   "js/examen-blanc.js",
   "js/export.js",
   "js/fiche-ui.js",
+  "js/figures.js",
   "js/graphiques.js",
   "js/guide-contenu.js",
   "js/guide.js",
