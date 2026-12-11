@@ -284,6 +284,16 @@
    "fichier": "docs/Note_de_service_605_reorganisation_zones_pedagogiques_CS_Pobe.pdf",
    "description": "Répartition des écoles primaires et maternelles, publiques et privées, dans les trois zones pédagogiques de la circonscription scolaire de Pobè. Les zones des écoles de l'application suivent cette note.",
    "groupe": "Notes de service"
+  },
+  {
+   "id": "examens-professionnels",
+   "titre": "Réussir les examens professionnels de l'enseignement : méthodes et sujets corrigés",
+   "cycle": "Enseignants",
+   "pages": 61,
+   "format": "PDF",
+   "fichier": "docs/examens_professionnels_methodes.pdf",
+   "description": "CEAP, CAP, CAFCP, CAIP, CAPES, BAPES, CAPET, BABET : méthodes détaillées (dissertation, résumé, étude de cas, fiche de leçon, rapport, oral, épreuves techniques), 29 sujets rédigés avec corrigés types, citations d'auteurs, glossaire et 25 plans de corrigés.",
+   "groupe": "Préparation aux examens professionnels (guide du candidat)"
   }
  ],
  "integres": [

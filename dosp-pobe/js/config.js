@@ -3,7 +3,7 @@
 export const APP = {
   name: "Application DOSP — CS Pobè",
   full: 'Application CP — Gestion pédagogique',
-  version: '2.9.30',
+  version: '2.9.31',
   republique: 'RÉPUBLIQUE DU BÉNIN',
   ministere: 'MINISTÈRE DES ENSEIGNEMENTS MATERNEL ET PRIMAIRE',
   concepteur: 'Maître Aimé FACHOLA',
