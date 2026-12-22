@@ -12,6 +12,7 @@ import { canEdit } from './workflow.js';
 import * as E from './effectifs-schema.js';
 import * as S from './stats-data.js';
 import { newBilan } from './bilan-schema.js';
+import { extraireTableaux, enFeuilles, versXlsx } from './pdf-tableaux.js';
 
 const ROUTES_ONGLET = { statscs: 'synthese', statspublic: 'public', statsprive: 'prive', statszones: 'zones', statscep: 'cep', statscep28: 'cep28', statsimport: 'import' };
 let FORCE = null;   // secteur imposé pendant la construction d'un tableau (exports)
@@ -162,7 +163,7 @@ async function ecran(ctx) {
   const u = ctx.user;
   ctx.title(u.role === 'CP' ? 'Statistiques de ma zone' : 'Statistiques de la circonscription', 'Bilan de la circonscription, public et privé séparés, zones pédagogiques, CEP 2027 et prévision CEP 2028 — import et export Excel, Word, PDF');
   const holder = h('div'); ctx.el.append(holder);
-  let ds = null, schools = [], rapport = null;
+  let ds = null, schools = [], rapport = null, pdfRes = null;
   const ANNEES = [];
 
   async function charger() {
@@ -460,10 +461,13 @@ async function ecran(ctx) {
       tables([specCepZones(m28 ? 28 : 27)])];
   }
 
-  async function importer(files) {
+  async function importer(files, pre = []) {
     const lus = [], infos = [], alertes = [], tout = new Map();
-    for (const f of files) {
-      let sheets; try { sheets = await readXlsx(await readAsBuffer(f)); } catch (e) { infos.push(f.name + ' : fichier illisible (' + e.message + ')'); continue; }
+    const sources = [];
+    for (const f of files) { try { sources.push({ name: f.name, sheets: await readXlsx(await readAsBuffer(f)) }); } catch (e) { infos.push(f.name + ' : fichier illisible (' + e.message + ')'); } }
+    sources.push(...pre); files = sources.map(x => ({ name: x.name }));
+    for (let q = 0; q < sources.length; q++) {
+      const f = { name: sources[q].name }, sheets = sources[q].sheets;
       const r = S.analyser(sheets);
       for (const [k, v] of r.M) { const o = tout.get(k) || { k, nom: v.nom, sect: v.sect, niv: v.niv }; for (const c of ['ins', 'pre', 'per', 'pr', 'pt']) if (v[c]) o[c] = v[c]; if (v.cl) o.cl = Object.assign({}, o.cl || {}, v.cl); tout.set(k, o); }
       r.lus.forEach(x => lus.push({ fichier: f.name, ...x })); infos.push(...r.infos.map(x => f.name + ' : ' + x)); alertes.push(...r.alertes.map(x => f.name + ' : ' + x));
@@ -522,6 +526,26 @@ async function ecran(ctx) {
     toast('Tableau 1 du bilan trimestriel rempli ; les autres tableaux restent à saisir. Ouvrez « Bilans trimestriel / annuel ».', 'ok', 6000);
   }
 
+  /** Téléverser un PDF (texte) : extraction des tableaux, aperçu, téléchargement en Excel ou reprise dans les statistiques */
+  async function convertirPdf(f) {
+    toast('Lecture du PDF « ' + f.name + ' »…', 'ok', 2500);
+    try { pdfRes = { nom: f.name, pages: await extraireTableaux(await readAsBuffer(f)) }; toast('PDF converti : ' + pdfRes.pages.reduce((a, p) => a + p.rows.length, 0) + ' ligne(s) sur ' + pdfRes.pages.length + ' page(s).', 'ok'); }
+    catch (e) { pdfRes = null; toast('Conversion impossible : ' + e.message, 'warn', 8000); }
+    draw();
+  }
+  function vuePdf() {
+    const inp = h('input', { type: 'file', accept: '.pdf,application/pdf', style: { display: 'none' }, onchange: (e) => { if (e.target.files[0]) convertirPdf(e.target.files[0]); } });
+    const base_ = (pdfRes ? pdfRes.nom : 'tableaux').replace(/\.pdf$/i, '');
+    return h('div', { class: 'card' }, h('h3', 'Téléverser un PDF et le convertir en Excel'),
+      h('p', { class: 'sub' }, 'Pour un PDF « texte » (liste, relevé, tableau de la CS) : les tableaux sont lus dans votre appareil, page par page. Vérifiez l’aperçu, puis téléchargez-les en Excel ou reprenez-les dans les statistiques. Un PDF scanné (image) ne peut pas être converti.'),
+      h('p', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, inp, btn('Choisir un PDF…', () => inp.click(), 'primary'),
+        pdfRes ? btn('Télécharger en Excel', async () => { try { enregistrer(await versXlsx(pdfRes.pages), base_ + '.xlsx'); } catch (e) { toast(e.message, 'warn'); } }) : null,
+        pdfRes ? btn('Reprendre dans les statistiques', async () => { await importer([], [{ name: pdfRes.nom, sheets: enFeuilles(pdfRes.pages) }]); }) : null),
+      pdfRes ? h('div', {}, h('p', { class: 'sub' }, pdfRes.nom + ' : ' + pdfRes.pages.length + ' page(s). Aperçu des premières lignes :'),
+        ...pdfRes.pages.slice(0, 3).map(p => h('details', { open: p.page === 1 }, h('summary', 'Page ' + p.page + ' — ' + p.rows.length + ' ligne(s)'),
+          h('div', { style: { overflowX: 'auto' } }, h('table', { style: { borderCollapse: 'collapse', fontSize: '10px' } }, h('tbody', p.rows.slice(0, 12).map(r => h('tr', r.map(c => h('td', { style: TD }, String(c)))))))))) ) : null);
+  }
+
   function vueImport() {
     const input = h('input', { type: 'file', accept: '.xlsx', multiple: true, style: { display: 'none' }, onchange: (e) => { if (e.target.files.length) importer([...e.target.files]); } });
     const L = S.listeEcoles(ds), T = S.totaux(L), sansSid = L.filter(e => !e.sid).length;
@@ -533,7 +557,8 @@ async function ecran(ctx) {
         rapport.res ? h('p', (rapport.res.nouv + rapport.res.maj - (rapport.res.ignorees || 0)) + ' école(s) intégrée(s)' + (rapport.res.ignorees ? ' — ' + rapport.res.ignorees + ' école(s) hors de votre zone ignorée(s).' : '.')) : null,
         ...rapport.infos.map(x => h('p', { class: 'sub' }, x)), rapport.alertes.length ? h('details', h('summary', { style: { color: '#c60' } }, rapport.alertes.length + ' total(s) du fichier différent(s) de la somme des cours'), h('ul', rapport.alertes.map(x => h('li', x)))) : null) : null,
       h('p', { class: 'sub' }, L.length + ' école(s) en mémoire pour ' + ST.annee + ' — ' + S.fmtN(T.T) + ' apprenants — ' + sansSid + ' école(s) non rattachée(s) au référentiel des écoles de l’application (mise à jour des fiches impossible pour celles-ci).'),
-      h('p', { class: 'sub' }, 'L’import Word et PDF n’est pas proposé : ces formats servent à l’impression. Pour reprendre des chiffres, utilisez les fichiers Excel.')),
+      h('p', { class: 'sub' }, 'Un fichier PDF se convertit d’abord en Excel (cadre ci-dessous) ; les exports PDF et Word servent à l’impression.')),
+    vuePdf(),
     h('div', { class: 'card' }, h('h3', 'Exporter'), h('p', { class: 'sub' }, 'Dossier statistique complet (synthèse, zones, écarts types, écoles, classes, personnel, CEP), ou le seul tableau « 1. Données statistiques » du bilan trimestriel (3 zones).'),
       h('p', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, h('b', 'Dossier complet : '), btn('PDF', () => exporter('pdf', 'tout')), btn('Word', () => exporter('docx', 'tout')), btn('Excel', () => exporter('xlsx', 'tout'))),
       h('p', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, h('b', 'Bilan trimestriel, tableau 1 : '), btn('PDF', () => exporter('pdf', 'bilan')), btn('Word', () => exporter('docx', 'bilan')), btn('Excel', () => exporter('xlsx', 'bilan'))),
