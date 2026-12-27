@@ -1,5 +1,5 @@
 {
- "version": "140c900e6743",
+ "version": "efc486d0151c",
  "files": [
   "./",
   "LISEZ-MOI.pdf",
@@ -14,6 +14,7 @@
   "css/app.css",
   "data/documents.json",
   "data/officiel.json",
+  "data/personnel-rentree-2026.json",
   "data/planification.json",
   "data/rapports.json",
   "data/recensement.json",
@@ -101,6 +102,8 @@
   "js/pdf.js",
   "js/pedagogie.js",
   "js/perimetre.js",
+  "js/personnel-rentree-core.js",
+  "js/personnel-rentree.js",
   "js/premiere-connexion.js",
   "js/pvs-modules.js",
   "js/pvs.js",
