@@ -1,5 +1,5 @@
 {
- "version": "595d75debc15",
+ "version": "162d698e326f",
  "files": [
   "./",
   "LISEZ-MOI.pdf",
@@ -13,6 +13,7 @@
   "assets/memp-recensement.png",
   "css/app.css",
   "data/documents.json",
+  "data/fiches-rentree-2026.json",
   "data/officiel.json",
   "data/personnel-rentree-2026.json",
   "data/planification.json",
@@ -82,6 +83,7 @@
   "js/examen-blanc.js",
   "js/export.js",
   "js/fiche-ui.js",
+  "js/fiches-rentree.js",
   "js/figures.js",
   "js/fond-photo.js",
   "js/graphiques.js",
