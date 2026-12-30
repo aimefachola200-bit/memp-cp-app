@@ -29,7 +29,10 @@ jobs:
       - name: Test des classes ouvertes (jumelées et multigrades)
         run: node tools/test-classes.cjs
       - name: Régénérer la liste des fichiers du cache hors ligne
-        run: node tools/gen-assets.mjs
+        run: |
+          node tools/gen-assets.mjs
+          node tools/gen-assets.mjs dosp
+          node tools/gen-assets.mjs dosp-pobe
       - name: Publier sur la branche gh-pages
         run: |
           rm -rf /tmp/site && mkdir /tmp/site
