@@ -1,5 +1,5 @@
 {
- "version": "d71bc8426bd4",
+ "version": "8f722f511c4e",
  "files": [
   "./",
   "LISEZ-MOI.pdf",
@@ -89,6 +89,7 @@
   "js/graphiques.js",
   "js/guide-contenu.js",
   "js/guide.js",
+  "js/horloge.js",
   "js/icone-perso.js",
   "js/icones.js",
   "js/integre.js",
