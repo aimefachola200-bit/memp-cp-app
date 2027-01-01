@@ -1,5 +1,5 @@
 {
- "version": "bfae444b2a12",
+ "version": "7b9133471e71",
  "files": [
   "./",
   "LISEZ-MOI.pdf",
@@ -176,6 +176,7 @@
   "lib/pdfjs/pdf.worker.min.mjs",
   "manifest.webmanifest",
   "node",
+  "reparer.html",
   "sw.js"
  ]
 }
